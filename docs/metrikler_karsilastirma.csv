@@ -1,0 +1,5 @@
+model,cv_recall,accuracy,precision,recall,f1,roc_auc,kacirilan_hasta
+logistic_regression,0.575,0.708,0.6,0.5,0.545,0.813,27
+logistic_regression_dengeli,0.701,0.734,0.603,0.704,0.65,0.813,16
+random_forest,0.589,0.76,0.681,0.593,0.634,0.81,22
+random_forest_dengeli,0.682,0.734,0.607,0.685,0.643,0.82,17
