@@ -30,7 +30,15 @@ with engine.begin() as conn:
     df[["patient_id", "outcome"]].to_sql(
         "diagnoses", conn, if_exists="append", index=False)
 
-    df.to_sql("diabetes_flat", conn, if_exists="append", index=False)
+      df.to_sql("diabetes_flat", conn, if_exists="append", index=False)
+
+    # Sayaci yuklenen en buyuk patient_id'ye esitle (yeni hasta eklenebilsin)
+    conn.execute(text(
+        "SELECT setval(pg_get_serial_sequence('patients','patient_id'), "
+        "(SELECT MAX(patient_id) FROM patients))"
+    ))
+
+
 
 # 3) Doğrulama
 with engine.connect() as conn:
