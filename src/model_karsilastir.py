@@ -30,6 +30,7 @@ def kur(ad, dengeli):
 if __name__ == "__main__":
     X_train, X_test, y_train, y_test = hazirla()
     os.makedirs("models", exist_ok=True)
+    os.makedirs("docs", exist_ok=True)
     kfold = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
     satirlar = []

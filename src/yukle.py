@@ -4,7 +4,7 @@ from db import get_engine
 
 engine = get_engine()
 
-# 1) CSV'yi oku (CSV'ye dokunduğumuz tek yer burası)
+# 1) CSV'yi oku (CSV'ye dokundugumuz tek yer burasi)
 df = pd.read_csv("data/diabetes.csv")
 df.columns = [
     "pregnancies", "glucose", "blood_pressure", "skin_thickness",
@@ -12,9 +12,9 @@ df.columns = [
 ]
 df.insert(0, "patient_id", range(1, len(df) + 1))
 
-# 2) Tabloları tek transaction içinde doldur
+# 2) Tablolari tek transaction icinde doldur
 with engine.begin() as conn:
-    # Script tekrar çalışırsa çift kayıt olmasın
+    # Script tekrar calisirsa cift kayit olmasin
     conn.execute(text(
         "TRUNCATE predictions, diagnoses, measurements, patients, diabetes_flat "
         "RESTART IDENTITY CASCADE"
@@ -30,7 +30,7 @@ with engine.begin() as conn:
     df[["patient_id", "outcome"]].to_sql(
         "diagnoses", conn, if_exists="append", index=False)
 
-      df.to_sql("diabetes_flat", conn, if_exists="append", index=False)
+    df.to_sql("diabetes_flat", conn, if_exists="append", index=False)
 
     # Sayaci yuklenen en buyuk patient_id'ye esitle (yeni hasta eklenebilsin)
     conn.execute(text(
@@ -38,9 +38,7 @@ with engine.begin() as conn:
         "(SELECT MAX(patient_id) FROM patients))"
     ))
 
-
-
-# 3) Doğrulama
+# 3) Dogrulama
 with engine.connect() as conn:
     for tablo in ["patients", "measurements", "diagnoses", "diabetes_flat"]:
         n = conn.execute(text(f"SELECT COUNT(*) FROM {tablo}")).scalar()
