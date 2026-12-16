@@ -1,9 +1,0 @@
-flowchart LR
-    CSV[("diabetes.csv")] -- "1. tek seferlik yukleme (yukle.py)" --> PG
-    subgraph Docker["Docker Compose (tek makine)"]
-        PG[("PostgreSQL 16<br/>patients, measurements,<br/>diagnoses, predictions")]
-        APP["Python uygulamasi<br/>scikit-learn + Streamlit"]
-    end
-    PG -- "2. JOIN'li SQL sorgusu<br/>(PostgreSQL protokolu, TCP 5432)" --> APP
-    APP -- "3. tahminler (INSERT)" --> PG
-    USER(["Kullanici"]) -- "HTTP :8501" --> APP

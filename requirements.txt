@@ -7,3 +7,6 @@ python-dotenv
 matplotlib
 joblib
 streamlit
+flask>=3.0,<3.2
+flasgger
+requests

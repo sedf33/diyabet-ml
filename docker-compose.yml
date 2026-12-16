@@ -17,9 +17,10 @@ services:
       timeout: 5s
       retries: 5
 
-  app:
+  api:
     build: .
-    container_name: diyabet_app
+    container_name: diyabet_api
+    command: ["python", "src/api.py"]
     depends_on:
       postgres:
         condition: service_healthy
@@ -29,6 +30,32 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_HOST: postgres
       POSTGRES_PORT: "5432"
+    ports:
+      - "8000:8000"
+    volumes:
+      - models_data:/app/models
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  app:
+    build: .
+    container_name: diyabet_app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      API_URL: http://api:8000
     ports:
       - "8501:8501"
     volumes:
